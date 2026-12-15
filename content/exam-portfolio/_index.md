@@ -345,3 +345,85 @@ Brugeren kan nu oprette en konto, logge ind, få vist sine oplysninger, redigere
 Vi har dermed bevæget os fra et statisk design til en interaktiv fullstack-applikation, hvor React kommunikerer med vores Java REST API gennem HTTP requests.
 
 ---
+
+## Frontend Week 3 – Routing & Security
+
+I uge 3 arbejdede vi videre med vores **Training App** og tilføjede routing og sikkerhed til React-frontenden.
+
+Fokus var på at gøre applikationen til en Single Page Application, hvor brugeren kan navigere mellem forskellige dele af applikationen uden at genindlæse hele siden.
+
+### Det har vi arbejdet med
+
+- Installeret og implementeret React Router
+- Brugt `BrowserRouter`, `Routes` og `Route`
+- Oprettet routes til blandt andet:
+  - Login
+  - Register
+  - Profile
+  - Edit Profile
+  - Workout Program
+  - Exercise
+  - AI Coach
+- Implementeret nested routing under `/profile`
+- Brugt `Navigate` til redirects
+- Brugt `useNavigate()` til navigation efter login og logout
+- Brugt `useLocation()` til at holde styr på brugerens nuværende route
+- Oprettet en `ProtectedRoute` component
+- Beskyttet profile routes, så brugeren skal være logget ind
+- Gemmer JWT-token i `localStorage`
+- Sender JWT-token med requests til beskyttede backend endpoints
+- Håndterer ugyldige eller udløbne login-sessions ved at fjerne tokenet og sende brugeren tilbage til login
+- Oprettet en fælles `apiRequest` funktion til requests til backend
+- Tilføjet en `NotFound` component til routes, som ikke eksisterer
+
+### Resultat
+
+Ved slutningen af uge 3 fungerer Training App som en Single Page Application med React Router.
+
+Brugeren kan navigere mellem forskellige routes uden at genindlæse hele hjemmesiden, og profile-siderne er beskyttet gennem vores `ProtectedRoute`.
+
+JWT-tokenet gemmes i `localStorage` og bruges, når frontenden sender requests til beskyttede endpoints i vores backend.
+
+---
+
+## Frontend Week 4 – CSS Modules, Theme & Deployment
+
+I uge 4 arbejdede vi videre med styling og struktur i vores **Training App** og gjorde React-frontenden klar til deployment.
+
+### Det har vi arbejdet med
+
+- Omdannet vores styling til CSS Modules
+- Oprettet separate `.module.css` filer til vores React components
+- Brugt CSS Modules til component-specifik styling
+- Brugt Flexbox til blandt andet layout i vores Navbar
+- Tilføjet responsive styling med media queries
+- Implementeret dark og light theme
+- Oprettet `ThemeProvider` og React Context til håndtering af theme
+- Gemmer brugerens valgte theme i `localStorage`
+- Tilføjet en `ErrorBanner` component til visning af fejl
+- Tilføjet en `ErrorBoundary` til håndtering af React-fejl
+- Tilføjet styling til blandt andet:
+  - Navbar
+  - Login
+  - Register
+  - Profile
+  - Edit Profile
+  - Workout Program
+  - Exercise
+  - AI Coach
+- Bygget React-frontenden med Vite
+- Deployet React-frontenden på vores DigitalOcean-server
+- Konfigureret Caddy til at servere React-frontenden
+- Brugt Caddy til at sende `/api` og `/auth` requests videre til vores backend
+- Oprettet en GitHub Actions workflow til automatisk deployment af frontenden
+- Konfigureret frontenden til automatisk at blive bygget og deployet ved frontend-ændringer på `master`
+
+### Resultat
+
+Ved slutningen af uge 4 har Training App fået mere organiseret styling gennem CSS Modules, responsive layouts og mulighed for at skifte mellem dark og light theme.
+
+React-frontenden er samtidig blevet deployet på **trainingappexam.dk** sammen med vores eksisterende backend.
+
+Frontend-ændringer kan nu automatisk blive bygget og deployet gennem vores GitHub Actions workflow.
+
+---
